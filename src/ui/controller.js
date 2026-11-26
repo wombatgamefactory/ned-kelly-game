@@ -58,6 +58,9 @@ export function createController(cfg) {
     for (const fn of listeners) fn(api);
   }
   function apply(action) {
+    // Pass-and-play: the reckoning is public and any human may press Continue, so nobody is known to hold the
+    // device when the next hand is dealt. Forget whose hand was on show, so the first leader (if human) gets a cover.
+    if (action && action.type === 'continue') revealedSeat = null;
     const events = applyAction(state, action);
     emit(events);
     return events;

@@ -85,10 +85,16 @@ const newStats = () => ({ refusalMessages: 0, badAccept: 0, badRefuse: 0, turns:
   const rng = makeRng('pp');
   const stats = newStats();
   let handoffs = 0; let leak = false; let guard = 0;
+  let newHands = 0; let newHandUncovered = 0; // a human first leader after Continue must get a cover (it used to keep the last hand-off's reveal)
   while (!ctl.isFinished() && guard++ < 2000) {
     ctl.runBots();
     if (!ctl.isHumanTurn()) continue;
-    if (ctl.isHandEnd()) { if (ctl.needsHandoff()) leak = true; humanTurn(ctl, rng, stats); continue; }
+    if (ctl.isHandEnd()) {
+      if (ctl.needsHandoff()) leak = true;
+      humanTurn(ctl, rng, stats);
+      if (!ctl.isFinished() && ctl.isHumanTurn() && ctl.state.phase === 'lead' && ctl.state.trickNo === 0) { newHands++; if (!ctl.needsHandoff()) newHandUncovered++; }
+      continue;
+    }
     const seat = ctl.toAct();
     if (ctl.needsHandoff()) {
       handoffs++;
@@ -101,6 +107,7 @@ const newStats = () => ({ refusalMessages: 0, badAccept: 0, badRefuse: 0, turns:
   check('pass-and-play: the game finishes', ctl.isFinished());
   check('pass-and-play: a hand-off happens before each new human\'s decision', handoffs > 20, `${handoffs}`);
   check('pass-and-play: a hand is never shown before its owner confirms', !leak);
+  check('pass-and-play: after the reckoning Continue a human first leader gets a cover, whoever led last', newHands >= 1 && newHandUncovered === 0, `${newHands} new hands, ${newHandUncovered} uncovered`);
   check('pass-and-play: names from setup are used', ctl.names[0] === 'Ann' && ctl.log.some((l) => /Ann|Bo|Cy/.test(l.text)));
 }
 

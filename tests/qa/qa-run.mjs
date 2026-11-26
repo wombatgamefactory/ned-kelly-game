@@ -29,6 +29,8 @@ const SITE = path.join(TMP, 'site');
 const SUB = `${GAME_SLUG}-game`;
 const SHOTS = path.join(TMP, 'shots');
 const STORE = `${GAME_SLUG}-stats-v1`;
+const HANDS = { 2: 3, 3: 3, 4: 4, 5: 5 }; // hands in a game (one a player, three at 2 players)
+const HAND_SIZE = { 2: 12, 3: 12, 4: 11, 5: 9 }; // cards each, which is also the tricks in a hand
 const ONLY = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const WIDTHS_ARG = (process.argv.find((a) => a.startsWith('--widths=')) || '').slice(9).split(',').filter(Boolean).map(Number);
 const WIDTHS = WIDTHS_ARG.length ? WIDTHS_ARG : [1440, 1280, 1024, 768, 390, 360];
@@ -218,7 +220,7 @@ await scenario('Landing from the sub-path', async () => {
   check('hook is the tagline', (await page.textContent('.hero__hook')) === GAME_TAGLINE);
   if (tokensLeft) console.log('  (index.html still has unfilled tokens: the og / canonical checks are skipped)');
   else {
-    const abs = await page.$$eval('meta[property^="og:"][content], link[rel=canonical]', (els) => els.map((e) => e.content || e.href));
+    const abs = await page.$$eval('meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"], link[rel=canonical]', (els) => els.map((e) => e.content || e.href));
     check('og and canonical addresses are absolute https', abs.every((u) => /^https:\/\//.test(u)), abs.join(' '));
   }
   const href = await page.getAttribute('a[data-action=rulebook]', 'href');
@@ -260,7 +262,7 @@ await scenario('Responsive landing at every width, 5 seats, rules panel open', a
     const page = await newPage(w, 900, w < 700 ? { hasTouch: true, isMobile: true } : {});
     await open(page);
     await page.check('input[name=players][value="5"]');
-    await page.evaluate(() => { document.getElementById('rules-panel').open = true; });
+    await page.evaluate(() => { const p = document.getElementById('rules-panel'); if (p) p.open = true; }); // Ned Kelly has no Playtest panel
     check(`${w}px: no sideways scroll`, (await overflow(page)) <= 0);
     const out = await page.evaluate((vw) => [...document.querySelectorAll('main *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.right > vw + 1 || r.left < -1); }).length, w);
     check(`${w}px: nothing outside the viewport`, out === 0, `${out} elements`);
@@ -279,9 +281,8 @@ await scenario('Human v bots to the end (every level, 2 to 5 players)', async ()
         await page.evaluate(() => { window.__gap = 0; let last = performance.now(); setInterval(() => { const t = performance.now(); window.__gap = Math.max(window.__gap, t - last - 50); last = t; }, 50); });
       }
       const s = await playHuman(page);
-      const hs = n <= 3 ? 10 : 8;
       check(`${level} ${n}p: the game ends with a ranking of ${n}`, (await page.locator('.end--game').count()) === 1 && (await page.locator('.rank').count()) === n, JSON.stringify(s));
-      check(`${level} ${n}p: the human played a plausible number of cards and saw ${n} reckonings`, s.plays >= (n * hs) / 3 && s.summaries === n, JSON.stringify(s));
+      check(`${level} ${n}p: the human played a plausible number of cards and saw ${HANDS[n]} reckonings`, s.plays === HAND_SIZE[n] * HANDS[n] && s.summaries === HANDS[n], JSON.stringify(s));
       if (level === 'hard') {
         const gap = await page.evaluate(() => window.__gap);
         check(`hard ${n}p: the page never froze (longest main-thread gap under 250 ms)`, gap < 250, `${gap.toFixed(0)} ms`);
@@ -304,7 +305,7 @@ await scenario('All-bot games at 2 to 5 seats', async () => {
     check(`${n} bots: finishes by itself with a ranking`, (await page.locator('.rank').count()) === n);
     check(`${n} bots: no hand is shown`, (await page.locator('.hand .card').count()) === 0);
     const stored = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)).games[0], STORE);
-    check(`${n} bots: recorded with ${n} hands and no human seat`, stored.hands === n && stored.seats.every((s) => s.type === 'bot'));
+    check(`${n} bots: recorded with ${HANDS[n]} hands and no human seat`, stored.hands === HANDS[n] && stored.seats.every((s) => s.type === 'bot'));
     if (n === 4) await shot(page, 'bots-4-end');
     await page.close();
   }
@@ -356,7 +357,7 @@ await scenario('Stats screen and exports', async () => {
   check('empty state first', /No games recorded yet/.test(await page.textContent('.dialog .st')));
   await page.keyboard.press('Escape');
   for (let i = 0; i < 3; i++) {
-    await configure(page, { players: 3 + (i % 2), types: ['easy', 'easy', 'medium', 'easy'], rules: i === 2 ? { [VARIANTS[0].name]: VARIANTS[0].values.find((x) => x !== VARIANTS[0].default) } : {} });
+    await configure(page, { players: 3 + (i % 2), types: ['easy', 'easy', 'medium', 'easy'], rules: {} }); // no Playtest rules in this game
     await page.click('#start');
     await finish(page);
     if (i < 2) { await page.click('.end [data-action=new]'); await page.waitForSelector('#setup-form'); }
@@ -435,6 +436,30 @@ await scenario('Rules dialog and rule book link', async () => {
     if (w === 390) await shot(page, 'rules-390');
     const n = (await events(page)).filter((c) => c[1] === 'rules_opened').length;
     check(`${w}px: rules_opened was queued`, n === 1, `${n}`);
+    await page.close();
+  }
+});
+
+await scenario('Score pad: a negative amount never breaks after its minus sign (5 players, narrow side column)', async () => {
+  for (const w of [1024, 390]) {
+    const page = await newPage(w, 800, w < 700 ? { hasTouch: true, isMobile: true } : {});
+    await open(page);
+    const tall = await page.evaluate(async (width) => {
+      const { padHtml } = await import(new URL('src/ui/components.js', location.href).href);
+      const names = ['Mia', 'Easy bot 2', 'Medium bot 3', 'Easy bot 4', 'Easy bot 5'];
+      const rec = (scores, cens) => ({ scores, seats: scores.map((x, s) => ({ rewards: Math.max(0, x), innHeld: 1, censured: cens.includes(s), censure: 500 })) });
+      const handLog = [rec([-100, 400, -300, 500, 100], [0, 2]), rec([1200, -500, 300, 200, -1200], [1, 4])];
+      const board = { handsPerGame: 5, handNo: 2, phase: 'lead', claimed: names.map(() => []), totals: [1100, -100, 0, 700, -1100], gameCensures: [1, 1, 1, 0, 1], innHeld: names.map(() => 0), n: 5 };
+      const host = document.createElement('div');
+      host.style.cssText = `width:${width >= 1024 ? 320 : width - 32}px`;
+      host.innerHTML = `<div class="side"><div class="panel">${padHtml({ board, state: { handLog, params: {} }, names })}</div></div>`;
+      document.body.appendChild(host);
+      const cells = [...host.querySelectorAll('.pad td')].filter((td) => /^[−£\d]+$/.test(td.firstChild ? td.firstChild.textContent.trim() : ''));
+      const wrapped = cells.filter((td) => { const r = document.createRange(); r.selectNodeContents(td.firstChild); return r.getClientRects().length > 1; }).map((td) => td.firstChild.textContent);
+      host.remove();
+      return { n: cells.length, wrapped };
+    }, w);
+    check(`${w}px: ${tall.n} amounts on the pad, none wrapped (${tall.wrapped.join(' ')})`, tall.n >= 20 && tall.wrapped.length === 0, JSON.stringify(tall));
     await page.close();
   }
 });

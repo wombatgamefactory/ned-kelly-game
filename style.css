@@ -254,6 +254,9 @@ body[data-busy='1'] .area-centre { cursor: pointer; }
 .pad tr.is-now td, .pad tr.is-now th { background: #fff0c9; }
 .pad tr.is-todo td { color: var(--line); }
 .pad tfoot th, .pad tfoot td { font-family: var(--font-display); font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+/* A negative amount must never break after its minus sign (5 players: the side column is only ~48 px a seat). */
+.pad td { white-space: nowrap; }
+.pad tfoot td { font-size: 0.82rem; }
 .log__list { list-style: none; padding: 0; margin: 0; max-height: 320px; overflow-y: auto; font-size: 0.88rem; }
 .log__item { padding: 5px 0; border-bottom: 1px solid var(--line); }
 .log__item--hand { font-weight: 700; color: var(--felt-light); }
