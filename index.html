@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ned Kelly</title>
+  <meta name="description" content="A Ned Kelly trick-taker: every trooper fires, and a Ned card shows how high you can aim before you hit his armour.">
+  <meta name="theme-color" content="#231c16">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="canonical" href="https://www.wombatgamefactory.com/ned-kelly-game/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.wombatgamefactory.com/ned-kelly-game/">
+  <meta property="og:site_name" content="Wombat Game Factory">
+  <meta property="og:title" content="Ned Kelly">
+  <meta property="og:description" content="Aim just under the iron.">
+  <meta property="og:image" content="https://www.wombatgamefactory.com/ned-kelly-game/assets/hero-wide-web.webp">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="848">
+  <meta property="og:image:alt" content="Ned Kelly: a figure in home-made armour walks out of the dawn mist between gum trees">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ned Kelly">
+  <meta name="twitter:description" content="Aim just under the iron.">
+  <meta name="twitter:image" content="https://www.wombatgamefactory.com/ned-kelly-game/assets/hero-wide-web.webp">
+
+  <!-- Consent banner (CookieYes) then Google tag (gtag.js). Both ids are the shared Wombat Game Factory
+       ones; change them only if this game gets its own property. Injected here so that localhost and
+       127.0.0.1 (development and the automated tests) neither load the banner nor send hits to GA.
+       window.gtag always exists and just queues on dataLayer, exactly as in the standard snippet. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-FNNQF917JJ');
+    (function () {
+      var h = location.hostname;
+      if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || location.protocol === 'file:') return;
+      function add(id, src, next) {
+        var s = document.createElement('script');
+        if (id) s.id = id;
+        s.src = src;
+        s.async = false;
+        if (next) { s.onload = next; s.onerror = next; }
+        document.head.appendChild(s);
+      }
+      add('cookieyes', 'https://cdn-cookieyes.com/client_data/b4b72588ac323168ef2bca929b5e5cd9/script.js', function () {
+        add('', 'https://www.googletagmanager.com/gtag/js?id=G-FNNQF917JJ');
+      });
+    })();
+  </script>
+
+  <!-- No web fonts: system fonts keep the console clean and the first paint fast (--font-display is a Georgia stack). -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="landing">
+  <main id="app"><noscript>Ned Kelly needs JavaScript to run in the browser.</noscript></main>
+  <div id="dialog-root"></div>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <script type="module" src="src/ui/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+{
+ "version": 1,
+ "total_bytes": 3073942,
+ "assets": [
+  {
+   "id": "card-back",
+   "file": "cards/card-back.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 26298,
+   "status": "real",
+   "what": "Trooper card back (Ned in the mist, with ribbon)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-1",
+   "file": "cards/card-fire-1.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39908,
+   "status": "real",
+   "what": "Fire 1",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-10",
+   "file": "cards/card-fire-10.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40990,
+   "status": "real",
+   "what": "Fire 10",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-11",
+   "file": "cards/card-fire-11.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40338,
+   "status": "real",
+   "what": "Fire 11",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-12",
+   "file": "cards/card-fire-12.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 41338,
+   "status": "real",
+   "what": "Fire 12",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-2",
+   "file": "cards/card-fire-2.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40600,
+   "status": "real",
+   "what": "Fire 2",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-3",
+   "file": "cards/card-fire-3.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40686,
+   "status": "real",
+   "what": "Fire 3",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-4",
+   "file": "cards/card-fire-4.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40504,
+   "status": "real",
+   "what": "Fire 4",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-5",
+   "file": "cards/card-fire-5.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40606,
+   "status": "real",
+   "what": "Fire 5",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-6",
+   "file": "cards/card-fire-6.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40874,
+   "status": "real",
+   "what": "Fire 6",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-7",
+   "file": "cards/card-fire-7.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40164,
+   "status": "real",
+   "what": "Fire 7",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-8",
+   "file": "cards/card-fire-8.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40666,
+   "status": "real",
+   "what": "Fire 8",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-fire-9",
+   "file": "cards/card-fire-9.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 40878,
+   "status": "real",
+   "what": "Fire 9",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-1",
+   "file": "cards/card-gun-1.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34166,
+   "status": "real",
+   "what": "Gun 1",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-10",
+   "file": "cards/card-gun-10.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 35452,
+   "status": "real",
+   "what": "Gun 10",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-11",
+   "file": "cards/card-gun-11.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34570,
+   "status": "real",
+   "what": "Gun 11",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-12",
+   "file": "cards/card-gun-12.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 35254,
+   "status": "real",
+   "what": "Gun 12",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-2",
+   "file": "cards/card-gun-2.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34844,
+   "status": "real",
+   "what": "Gun 2",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-3",
+   "file": "cards/card-gun-3.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34944,
+   "status": "real",
+   "what": "Gun 3",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-4",
+   "file": "cards/card-gun-4.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34630,
+   "status": "real",
+   "what": "Gun 4",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-5",
+   "file": "cards/card-gun-5.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34882,
+   "status": "real",
+   "what": "Gun 5",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-6",
+   "file": "cards/card-gun-6.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 35188,
+   "status": "real",
+   "what": "Gun 6",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-7",
+   "file": "cards/card-gun-7.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 34574,
+   "status": "real",
+   "what": "Gun 7",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-8",
+   "file": "cards/card-gun-8.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 35038,
+   "status": "real",
+   "what": "Gun 8",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-gun-9",
+   "file": "cards/card-gun-9.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 35310,
+   "status": "real",
+   "what": "Gun 9",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-1",
+   "file": "cards/card-lantern-1.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42704,
+   "status": "real",
+   "what": "Lantern 1",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-10",
+   "file": "cards/card-lantern-10.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43748,
+   "status": "real",
+   "what": "Lantern 10",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-11",
+   "file": "cards/card-lantern-11.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42934,
+   "status": "real",
+   "what": "Lantern 11",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-12",
+   "file": "cards/card-lantern-12.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43640,
+   "status": "real",
+   "what": "Lantern 12",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-2",
+   "file": "cards/card-lantern-2.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43234,
+   "status": "real",
+   "what": "Lantern 2",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-3",
+   "file": "cards/card-lantern-3.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43382,
+   "status": "real",
+   "what": "Lantern 3",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-4",
+   "file": "cards/card-lantern-4.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42726,
+   "status": "real",
+   "what": "Lantern 4",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-5",
+   "file": "cards/card-lantern-5.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42926,
+   "status": "real",
+   "what": "Lantern 5",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-6",
+   "file": "cards/card-lantern-6.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43674,
+   "status": "real",
+   "what": "Lantern 6",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-7",
+   "file": "cards/card-lantern-7.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42500,
+   "status": "real",
+   "what": "Lantern 7",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-8",
+   "file": "cards/card-lantern-8.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 42638,
+   "status": "real",
+   "what": "Lantern 8",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-lantern-9",
+   "file": "cards/card-lantern-9.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 43650,
+   "status": "real",
+   "what": "Lantern 9",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-1",
+   "file": "cards/card-train-1.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45352,
+   "status": "real",
+   "what": "Train 1",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-10",
+   "file": "cards/card-train-10.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45952,
+   "status": "real",
+   "what": "Train 10",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-11",
+   "file": "cards/card-train-11.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 44682,
+   "status": "real",
+   "what": "Train 11",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-12",
+   "file": "cards/card-train-12.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 46084,
+   "status": "real",
+   "what": "Train 12",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-2",
+   "file": "cards/card-train-2.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45328,
+   "status": "real",
+   "what": "Train 2",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-3",
+   "file": "cards/card-train-3.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45368,
+   "status": "real",
+   "what": "Train 3",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-4",
+   "file": "cards/card-train-4.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45154,
+   "status": "real",
+   "what": "Train 4",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-5",
+   "file": "cards/card-train-5.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45398,
+   "status": "real",
+   "what": "Train 5",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-6",
+   "file": "cards/card-train-6.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 46118,
+   "status": "real",
+   "what": "Train 6",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-7",
+   "file": "cards/card-train-7.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 44660,
+   "status": "real",
+   "what": "Train 7",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-8",
+   "file": "cards/card-train-8.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45670,
+   "status": "real",
+   "what": "Train 8",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "card-train-9",
+   "file": "cards/card-train-9.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 45632,
+   "status": "real",
+   "what": "Train 9",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "inn-back",
+   "file": "cards/inn-back.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 33298,
+   "status": "real",
+   "what": "Inn deck back (the inn at night)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-10",
+   "file": "cards/ned-10.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39472,
+   "status": "real",
+   "what": "Ned card, line 10 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-11",
+   "file": "cards/ned-11.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39142,
+   "status": "real",
+   "what": "Ned card, line 11 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-12",
+   "file": "cards/ned-12.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39398,
+   "status": "real",
+   "what": "Ned card, line 12 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-2",
+   "file": "cards/ned-2.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39180,
+   "status": "real",
+   "what": "Ned card, line 2 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-3",
+   "file": "cards/ned-3.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39030,
+   "status": "real",
+   "what": "Ned card, line 3 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-4",
+   "file": "cards/ned-4.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 38770,
+   "status": "real",
+   "what": "Ned card, line 4 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-5",
+   "file": "cards/ned-5.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 38936,
+   "status": "real",
+   "what": "Ned card, line 5 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-6",
+   "file": "cards/ned-6.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39266,
+   "status": "real",
+   "what": "Ned card, line 6 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-7-dawn",
+   "file": "cards/ned-7-dawn.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 38900,
+   "status": "real",
+   "what": "Ned card, line 7 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-7-night",
+   "file": "cards/ned-7-night.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 38900,
+   "status": "real",
+   "what": "Ned card, line 7 (Night deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-8",
+   "file": "cards/ned-8.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39394,
+   "status": "real",
+   "what": "Ned card, line 8 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-9",
+   "file": "cards/ned-9.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39440,
+   "status": "real",
+   "what": "Ned card, line 9 (Dawn deck)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-back-dawn",
+   "file": "cards/ned-back-dawn.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 44590,
+   "status": "real",
+   "what": "Ned deck back, Dawn (Ned close, sparks)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "ned-back-night",
+   "file": "cards/ned-back-night.webp",
+   "width": 300,
+   "height": 428,
+   "bytes": 39906,
+   "status": "real",
+   "what": "Ned deck back, Night (moonlit clearing)",
+   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+  },
+  {
+   "id": "avatar-1",
+   "file": "avatar-1.webp",
+   "width": 192,
+   "height": 192,
+   "bytes": 9186,
+   "status": "real",
+   "what": "Seat avatar 1: Sergeant Steele, profile, circular with ring",
+   "source": "AI-Art/ned-kelly-suit-gun-dark-lines-v2.png (web-sized copy)"
+  },
+  {
+   "id": "avatar-2",
+   "file": "avatar-2.webp",
+   "width": 192,
+   "height": 192,
+   "bytes": 10312,
+   "status": "real",
+   "what": "Seat avatar 2: trooper, left, from behind, circular with ring",
+   "source": "AI-Art/ned-kelly-trooper-card-back-v2.png (web-sized copy)"
+  },
+  {
+   "id": "avatar-3",
+   "file": "avatar-3.webp",
+   "width": 192,
+   "height": 192,
+   "bytes": 8644,
+   "status": "real",
+   "what": "Seat avatar 3: trooper, centre, from behind, circular with ring",
+   "source": "AI-Art/ned-kelly-trooper-card-back-v2.png (web-sized copy)"
+  },
+  {
+   "id": "avatar-4",
+   "file": "avatar-4.webp",
+   "width": 192,
+   "height": 192,
+   "bytes": 9560,
+   "status": "real",
+   "what": "Seat avatar 4: trooper, right, from behind, circular with ring",
+   "source": "AI-Art/ned-kelly-trooper-card-back-v2.png (web-sized copy)"
+  },
+  {
+   "id": "avatar-5",
+   "file": "avatar-5.webp",
+   "width": 192,
+   "height": 192,
+   "bytes": 9528,
+   "status": "real",
+   "what": "Seat avatar 5: Sergeant Steele, wide crop with shotgun, circular with ring",
+   "source": "AI-Art/ned-kelly-suit-gun-dark-lines-v2.png (web-sized copy)"
+  },
+  {
+   "id": "badge-fire",
+   "file": "badge-fire.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 3716,
+   "status": "real",
+   "what": "Fire badge: dark glyph on a suit-colour disc (colour-blind cue)",
+   "source": "AI-Art/ned-kelly-suit-glyph-fire-v1.png (web-sized copy)"
+  },
+  {
+   "id": "badge-gun",
+   "file": "badge-gun.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 2768,
+   "status": "real",
+   "what": "Gun badge: dark glyph on a suit-colour disc (colour-blind cue)",
+   "source": "AI-Art/ned-kelly-suit-glyph-gun-v1.png (web-sized copy)"
+  },
+  {
+   "id": "badge-lantern",
+   "file": "badge-lantern.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 3956,
+   "status": "real",
+   "what": "Lantern badge: dark glyph on a suit-colour disc (colour-blind cue)",
+   "source": "AI-Art/ned-kelly-suit-glyph-lantern-v1.png (web-sized copy)"
+  },
+  {
+   "id": "badge-train",
+   "file": "badge-train.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 3554,
+   "status": "real",
+   "what": "Train badge: dark glyph on a suit-colour disc (colour-blind cue)",
+   "source": "AI-Art/ned-kelly-suit-glyph-train-v1.png (web-sized copy)"
+  },
+  {
+   "id": "favicon-180",
+   "file": "favicon-180.png",
+   "width": 180,
+   "height": 180,
+   "bytes": 60517,
+   "status": "real",
+   "what": "Apple touch icon 180 px",
+   "source": "AI-Art/ned-kelly-card-back-mist-v1.png"
+  },
+  {
+   "id": "favicon-32",
+   "file": "favicon-32.png",
+   "width": 32,
+   "height": 32,
+   "bytes": 2494,
+   "status": "real",
+   "what": "Favicon 32 px",
+   "source": "AI-Art/ned-kelly-card-back-mist-v1.png"
+  },
+  {
+   "id": "favicon",
+   "file": "favicon.png",
+   "width": 64,
+   "height": 64,
+   "bytes": 8433,
+   "status": "real",
+   "what": "Favicon 64 px: Ned's helmet on the dawn glow",
+   "source": "AI-Art/ned-kelly-card-back-mist-v1.png (web-sized copy)"
+  },
+  {
+   "id": "icon-fire",
+   "file": "icon-fire.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 4300,
+   "status": "real",
+   "what": "Fire suit icon, tinted in the suit colour with a dark keyline",
+   "source": "AI-Art/ned-kelly-suit-glyph-fire-v1.png (web-sized copy)"
+  },
+  {
+   "id": "icon-gun",
+   "file": "icon-gun.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 3016,
+   "status": "real",
+   "what": "Gun suit icon, tinted in the suit colour with a dark keyline",
+   "source": "AI-Art/ned-kelly-suit-glyph-gun-v1.png (web-sized copy)"
+  },
+  {
+   "id": "icon-lantern",
+   "file": "icon-lantern.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 4422,
+   "status": "real",
+   "what": "Lantern suit icon, tinted in the suit colour with a dark keyline",
+   "source": "AI-Art/ned-kelly-suit-glyph-lantern-v1.png (web-sized copy)"
+  },
+  {
+   "id": "icon-train",
+   "file": "icon-train.webp",
+   "width": 128,
+   "height": 128,
+   "bytes": 3776,
+   "status": "real",
+   "what": "Train suit icon, tinted in the suit colour with a dark keyline",
+   "source": "AI-Art/ned-kelly-suit-glyph-train-v1.png (web-sized copy)"
+  },
+  {
+   "id": "table-texture",
+   "file": "table-texture.webp",
+   "width": 512,
+   "height": 512,
+   "bytes": 5032,
+   "status": "real",
+   "what": "Seamless dark 512 px table tile, from the Gun suit art's hatching",
+   "source": "AI-Art/ned-kelly-suit-gun-dark-lines-v2.png (web-sized copy)"
+  },
+  {
+   "id": "hero",
+   "file": "hero-web.webp",
+   "width": 1600,
+   "height": 1195,
+   "bytes": 165088,
+   "status": "real",
+   "what": "Landing hero, tall crop (Ned in the mist, with the NED KELLY ribbon): below 700 px",
+   "source": "AI-Art key art, web-sized, WebP q80 to stay under the 200 KB budget"
+  },
+  {
+   "id": "hero-wide",
+   "file": "hero-wide-web.webp",
+   "width": 2000,
+   "height": 848,
+   "bytes": 172162,
+   "status": "real",
+   "what": "Landing hero, wide crop, from 700 px up",
+   "source": "AI-Art key art, web-sized, WebP q80 to stay under the 200 KB budget"
+  }
+ ]
+}
