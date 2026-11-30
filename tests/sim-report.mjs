@@ -282,7 +282,7 @@ export function report(files, { detail = false, measures = false } = {}) {
 
 // ---------- cross-check against the Python reference of the rules of record (the Royal Commission with the Inn pile) ----------
 /**
- * sim/out-inn-pile-v1-fixed.txt, the "v3 + Inn pile" line at each player count (2,000 games a line; sim-notes-inn-pile-v1.md): the
+ * The reference's output for the rules of record, the "v3 + Inn pile" line at each player count (2,000 games a line): the
  * Python reference's own bots. Printed to the precision the file has: Inn cards to one decimal, percentages to the whole per cent,
  * the rest to two decimals. `lateDead` is the share of the last 3 tricks with nobody over the line.
  */

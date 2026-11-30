@@ -2,12 +2,12 @@
 // mid-trick follow with the line guide, a ricochet that takes two or more Inn cards, a trick where the Inn
 // card stays in the middle, a Ned still standing, the hand-end Royal Commission (a tie if one turns up), and the
 // game end. Evidence for a human, never a pass/fail test, so it is not part of `npm test`.
-// Needs Playwright (see tests/browser-lib.mjs).
+// Needs Playwright (see tests/kit/browser-lib.mjs).
 // Run: node tests/ui-shots.mjs --out=<folder> [--tag=v3] [--widths=1440,390] [--seeds=21,5,8]
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { requireChromium, serveRepo } from './browser-lib.mjs';
+import { requireChromium, serveRepo } from './kit/browser-lib.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

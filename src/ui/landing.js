@@ -1,35 +1,29 @@
-// landing.js - the landing page, which is also the setup screen (a sell sheet with a form in it),
-// plus the How to play text that the in-game Rules dialog reuses. Pure string builders and two small
-// form helpers; main.js owns the wiring.
+// landing.js - this game's content for the kit's setup page (src/kit/landing.js owns the page, the form and the
+// Playtest panel): the hero art, the sub-line, the at-a-glance strip, How to play (on the page and in the How to
+// play dialog) and the gallery of card faces. Pure string builders; the port (src/game/port.js) hands them to the kit.
 // Ned Kelly has no Playtest switches (R14.1), so the Playtest rules panel is not drawn.
 // Theme wording (R1.10): "hits Ned", "takes every Inn card", "censured by the Royal Commission"; no casualties, nobody named.
 // The words follow rule book v4.
 
-import { VARIANTS, DEFAULT_RULES, SUITS, SUIT_NAMES, cardName, rulesCode, resolveVariants } from '../engine/index.js';
-import { GAME_NAME, GAME_TAGLINE, RULEBOOK_URL, FOOTER_VERSION, MAX_SEATS, PLAYER_COUNTS, AT_A_GLANCE } from '../game-config.js';
+import { SUITS, SUIT_NAMES, cardName } from '../engine/index.js';
+import { GAME_NAME, RULEBOOK_URL, AT_A_GLANCE } from '../game-config.js';
 import { assetUrl, img, badgeImg, cardImg, nedImg, innBackImg, esc } from './assets.js';
 
-export { RULEBOOK_URL, MAX_SEATS, PLAYER_COUNTS };
-
-/** The bot levels offered, in menu order. A level that is not registered is shown but disabled. */
-export const LEVELS = [
-  { id: 'easy', label: 'Easy' },
-  { id: 'medium', label: 'Medium' },
-  { id: 'hard', label: 'Hard' },
-];
-
-export const DEFAULT_SETUP = {
-  players: 4,
-  seats: [
-    { type: 'human', name: '' }, { type: 'easy', name: '' }, { type: 'easy', name: '' }, { type: 'easy', name: '' }, { type: 'easy', name: '' },
-  ],
-  rules: { ...DEFAULT_RULES },
-  autoPlayForced: false, // off by default so new players see, and click, the only card they may play
-};
+export { RULEBOOK_URL };
 
 const ICON_PLAYERS = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="12" r="6" fill="#d9a21b"/><path d="M3 34c0-7 4.5-12 10-12s10 5 10 12z" fill="#d9a21b"/><circle cx="28" cy="12" r="6" fill="#b4532a"/><path d="M18 34c0-7 4.5-12 10-12s10 5 10 12z" fill="#b4532a"/></svg>';
 const ICON_TIME = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#d9a21b" stroke-width="3"/><path d="M20 10v10l7 4" stroke="#b4532a" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>';
 const ICON_AGE = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="5" width="20" height="28" rx="3" fill="#d9a21b" transform="rotate(-10 17 19)"/><rect x="14" y="8" width="20" height="28" rx="3" fill="#b4532a" stroke="#2b2118" stroke-width="1.5" transform="rotate(8 24 22)"/></svg>';
+
+/** The .hero__sub sentence (plain text: the kit escapes it). */
+export const SUB_LINE = `A trick-taking game for ${AT_A_GLANCE.players} players. Every trooper fires blind, then a Ned card shows how high you can aim before you hit his armour. Shoot just over the line and the shot goes into the inn, and the Royal Commission is counting. Play against bots, or pass the device to friends.`;
+
+/** The at-a-glance strip: an inline SVG icon, a value and a label per item. */
+export const STRIP = [
+  { icon: ICON_PLAYERS, value: AT_A_GLANCE.players, label: 'Players' },
+  { icon: ICON_TIME, value: AT_A_GLANCE.minutes, label: 'Minutes' },
+  { icon: ICON_AGE, value: AT_A_GLANCE.age, label: 'Ages' },
+];
 
 // ---------- How to play ----------
 
@@ -114,10 +108,10 @@ export function galleryHtml() {
     </section>`;
 }
 
-// ---------- the page ----------
+// ---------- the hero ----------
 
 /** Hero art: the wide picture from 700 px, the tall one below it; a text hero if the manifest has neither. */
-function heroHtml() {
+export function heroHtml() {
   const wide = assetUrl('hero-wide');
   const tall = assetUrl('hero');
   if (!wide && !tall) {
@@ -127,151 +121,4 @@ function heroHtml() {
   const source = wide ? `<source media="(min-width: 700px)" srcset="${wide}">` : '';
   const fallback = img(tall ? 'hero' : 'hero-wide', { alt: `${GAME_NAME}: a figure in home-made armour walks out of the dawn mist between gum trees`, cls: 'hero__img', label: GAME_NAME, w: 1600, h: 1195 });
   return `<div class="hero__art"><picture>${source}${fallback}</picture></div>`;
-}
-
-/** Options for a seat's type select. `levels` is botLevels() (what the registry offers). */
-export function seatTypeOptions(levels, selected) {
-  const offered = levels.filter((l) => l.offered !== false);
-  const have = new Set(offered.map((l) => l.id));
-  const known = new Set(LEVELS.map((l) => l.id));
-  const extra = offered.filter((l) => !known.has(l.id)).map((l) => ({ id: l.id, label: l.label }));
-  const opts = [{ id: 'human', label: 'Human', ok: true }, ...[...LEVELS, ...extra].map((l) => ({ id: l.id, label: `${l.label} bot`, ok: have.has(l.id) }))];
-  return opts.map((o) => `<option value="${o.id}"${o.id === selected ? ' selected' : ''}${o.ok ? '' : ' disabled'}>${esc(o.label)}${o.ok ? '' : ' (not available yet)'}</option>`).join('');
-}
-
-function have(levels, id) {
-  return id === 'human' || levels.some((l) => l.id === id && l.offered !== false);
-}
-
-function seatFieldset(i, levels, setup) {
-  const seat = setup.seats[i];
-  const type = have(levels, seat.type) ? seat.type : 'easy';
-  return `<fieldset class="seatform" data-seat="${i}"${i >= setup.players ? ' hidden' : ''}>
-      <legend>Seat ${i + 1}</legend>
-      <label class="field"><span>Player</span><select name="type${i}">${seatTypeOptions(levels, type)}</select></label>
-      <label class="field"><span>Name <small>(optional)</small></span><input name="name${i}" type="text" maxlength="16" autocomplete="off" value="${esc(seat.name)}" placeholder="${i === 0 ? 'You' : `Seat ${i + 1}`}"></label>
-    </fieldset>`;
-}
-
-/** The "Playtest rules" panel, generated from the engine's VARIANTS table (none: R14.1, so nothing is drawn). */
-export function rulesPanelHtml(setup) {
-  if (!VARIANTS.length) return '';
-  const rows = VARIANTS.map((v) => {
-    const opts = v.values.map((x) => `<option value="${esc(x)}"${setup.rules[v.name] === x ? ' selected' : ''}>${esc(v.valueLabels[x])}${x === v.default ? ' (standard)' : ''}</option>`).join('');
-    return `<div class="rule" data-rule="${v.name}"${v.onlyFor ? ` data-only-for="${v.onlyFor.join(',')}"` : ''}>
-        <label for="rule-${v.name}"><span class="rule__id">${v.id}</span> ${esc(v.label)}</label>
-        <select name="rule-${v.name}" id="rule-${v.name}">${opts}</select>
-        <p class="rule__desc">${esc(v.description)}</p>
-      </div>`;
-  }).join('');
-  return `<details class="rules" id="rules-panel">
-      <summary><span>Playtest rules</span> <small id="rules-summary">standard</small></summary>
-      <p class="rules__intro">Open design questions, as switches. Each game records which rules it used.</p>
-      ${rows}
-      <button type="button" class="btn btn--quiet" data-action="reset-rules">Standard rules</button>
-    </details>
-    <p class="rules-note" id="rules-note" role="status" hidden></p>`;
-}
-
-/** The whole landing / setup page. `levels` is botLevels(); `setup` the form defaults; `message` an error. */
-export function landingHtml(levels, setup = DEFAULT_SETUP, message = '') {
-  const seats = Array.from({ length: MAX_SEATS }, (_, i) => seatFieldset(i, levels, setup)).join('');
-  const radios = PLAYER_COUNTS.map((n) => `<label class="seg"><input type="radio" name="players" value="${n}"${setup.players === n ? ' checked' : ''}><span>${n} players</span></label>`).join('');
-  return `<div class="landing">
-    <nav class="topnav" aria-label="Site">
-      <span class="topnav__brand">${esc(GAME_NAME)}</span>
-      <span class="topnav__links" id="topnav-links">
-        <button type="button" class="linkbtn" data-action="open-rules">How to play</button>
-        <a class="linkbtn" href="${RULEBOOK_URL}" target="_blank" rel="noopener" data-action="rulebook">Rule book</a>
-        <button type="button" class="linkbtn" data-action="open-stats">Stats</button>
-      </span>
-    </nav>
-    <header class="hero">
-      ${heroHtml()}
-      <h1 class="sr-only">${esc(GAME_NAME)}</h1>
-      <div class="hero__text">
-        <p class="hero__hook">${esc(GAME_TAGLINE)}</p>
-        <p class="hero__sub">A trick-taking game for ${esc(AT_A_GLANCE.players)} players. Every trooper fires blind, then a Ned card shows how high you can aim before you hit his armour. Shoot just over the line and the shot goes into the inn, and the Royal Commission is counting. Play against bots, or pass the device to friends.</p>
-      </div>
-    </header>
-    <ul class="stats" aria-label="At a glance">
-      <li>${ICON_PLAYERS}<div><b>${esc(AT_A_GLANCE.players)}</b><span>Players</span></div></li>
-      <li>${ICON_TIME}<div><b>${esc(AT_A_GLANCE.minutes)}</b><span>Minutes</span></div></li>
-      <li>${ICON_AGE}<div><b>${esc(AT_A_GLANCE.age)}</b><span>Ages</span></div></li>
-    </ul>
-    <section class="panel setup-panel" aria-labelledby="setup-title">
-      <h2 id="setup-title">Set up a game</h2>
-      <form id="setup-form" novalidate>
-        <fieldset class="players"><legend>Players</legend><div class="segs">${radios}</div></fieldset>
-        <div class="setup__seats">${seats}</div>
-        <p class="hint">Set every seat to a bot to watch a game. With two or more humans you pass the device, and a cover hides each hand between turns.</p>
-        <label class="check"><input type="checkbox" name="autoPlayForced" id="autoPlayForced"${setup.autoPlayForced ? ' checked' : ''}><span><b>Play forced cards for me</b><small>When you have only one card you are allowed to play, play it automatically. Leave this off while you learn which cards are legal.</small></span></label>
-        ${rulesPanelHtml(setup)}
-        <p class="form-msg" role="alert">${esc(message)}</p>
-        <button type="submit" class="btn btn--primary btn--big" id="start">Start game</button>
-      </form>
-    </section>
-    <section class="panel" id="how" aria-labelledby="how-title">
-      <h2 id="how-title">How to play</h2>
-      ${howToPlayHtml()}
-    </section>
-    ${galleryHtml()}
-    <footer class="footer">
-      <span><b>Game design: Dean Morris</b> &middot; Wombat Game Factory &middot; London, UK</span>
-      <span>${esc(FOOTER_VERSION)}</span>
-    </footer>
-  </div>`;
-}
-
-// ---------- form helpers ----------
-
-/** Reads the form into a setup object (never throws). */
-export function readSetup(form) {
-  const v = (n) => (form.elements[n] ? form.elements[n].value : '');
-  const checked = form.querySelector('input[name="players"]:checked');
-  const players = checked ? Number(checked.value) : 4;
-  const seats = Array.from({ length: MAX_SEATS }, (_, i) => ({ type: v(`type${i}`) || (i === 0 ? 'human' : 'easy'), name: v(`name${i}`).trim() }));
-  const rules = {};
-  for (const def of VARIANTS) rules[def.name] = v(`rule-${def.name}`) || def.default;
-  const auto = form.elements.autoPlayForced;
-  return { players, seats, rules, autoPlayForced: !!(auto && auto.checked) };
-}
-
-/** Shows only the seats and rule rows that apply, and keeps the "non-standard rules" note honest. */
-export function syncSetupForm(form) {
-  const setup = readSetup(form);
-  form.querySelectorAll('fieldset.seatform').forEach((fs) => { fs.hidden = Number(fs.dataset.seat) >= setup.players; });
-  form.querySelectorAll('.rule[data-only-for]').forEach((row) => {
-    row.hidden = !row.dataset.onlyFor.split(',').map(Number).includes(setup.players);
-  });
-  const code = safeCode(setup);
-  const summary = form.querySelector('#rules-summary');
-  const note = form.querySelector('#rules-note');
-  if (summary) summary.textContent = code === 'std' ? 'standard' : `non-standard: ${code}`;
-  if (note) {
-    note.hidden = code === 'std';
-    note.textContent = code === 'std' ? '' : `Non-standard rules are on (${code}). This is a playtest game, not the standard rules, and the result is recorded with these rules.`;
-  }
-}
-
-/** The rules code for a setup, 'std' when standard. Never throws. */
-export function safeCode(setup) {
-  try { return rulesCode(resolveVariants(setup.rules), setup.players); } catch { return 'std'; }
-}
-
-/** Typed names made unique (case-insensitive): two "Sam"s become "Sam" and "Sam 2". */
-export function uniqueNames(names) {
-  const seen = new Map();
-  return names.map((n) => {
-    if (!n) return n;
-    const key = n.toLowerCase();
-    const k = (seen.get(key) || 0) + 1;
-    seen.set(key, k);
-    return k === 1 ? n : `${n} ${k}`;
-  });
-}
-
-/** Whether a setup has two or more humans (pass-and-play). */
-export function humanCount(setup) {
-  return setup.seats.slice(0, setup.players).filter((s) => s.type === 'human').length;
 }

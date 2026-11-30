@@ -21,7 +21,7 @@ The printed rule book is in [`rules/`](rules/ned-kelly-rule-book-v4.pdf), and th
 
 ## What is in the game
 
-- 2 to 5 seats. Each seat can be a human or an Easy, Medium or Hard bot. Set every seat to a bot to watch a game.
+- 2 to 5 seats. Each seat can be a human or an Easy, Medium or Hard bot. Press "Watch the bots" (or set every seat to a bot) to watch a game.
 - Pass and play: with two or more humans on one device, a cover hides each hand between turns.
 - For learners, you play every card yourself, even when only one is legal. Tick "Play forced cards for me" on the setup screen to have those played automatically.
 - A local stats screen with CSV and JSON export. Results stay in your browser.
@@ -46,19 +46,20 @@ Two URL options are handy while testing: `?seed=7` makes the deals repeatable, a
 npm test
 ```
 
-Runs every Node test suite: the engine's purity, the rules (one check per numbered rule), a replay of games recorded from a reference simulator, a smoke test that plays thousands of bot games, the game controller, the bots, the simulator, the stats store, the analytics whitelist and the interface helpers. It needs only Node.js.
+Runs every Node test suite: first the shared kit's (the port contract, who may import whom, a smoke test that plays thousands of bot games, the game controller, the stats store, the analytics whitelist and the bug report, and the interface contract), then the game's own: the rules (one check per numbered rule), a replay of games recorded from a reference simulator, the bots, the simulator, the game flow, Ned Kelly's own stats and its interface sentences, tables and screens. It needs only Node.js. `npm run test:engine` runs just the engine, the bots and the simulator checks.
 
 ```sh
 npm run test:browser
 ```
 
-Drives the real page in headless Chromium. This one needs [Playwright](https://playwright.dev) (`npm install -g playwright`, then `npx playwright install chromium`); the tests look for it in the global npm folder, or in the folder named by the `PLAYWRIGHT_PATH` environment variable. It takes several minutes.
+Drives the real page in headless Chromium: the kit's interface and stats suites, each followed by the game's own browser file. This one needs [Playwright](https://playwright.dev) (`npm install -g playwright`, then `npx playwright install chromium`); the tests look for it in the global npm folder, or in the folder named by the `PLAYWRIGHT_PATH` environment variable. It takes several minutes. `npm run test:ui` runs the interface suite alone.
 
-Two more scripts are for people preparing a release:
+Three more scripts are for people preparing a release:
 
 ```sh
-npm run qa                                 # a longer browser run from a sub-path, with screenshots in your temp folder
-node tests/qa/sweep.mjs --strict           # checks that nothing private or oversized is in the files that would be published
+npm run qa           # a longer browser run from a sub-path, with screenshots in your temp folder
+npm run sweep        # checks that nothing private or oversized is in the files that would be published
+npm run sweep:plant  # proves the sweep catches a planted leak
 ```
 
 ## The bots
@@ -70,14 +71,21 @@ node tests/qa/sweep.mjs --strict           # checks that nothing private or over
 ## Project layout
 
 ```text
-index.html, style.css      the page and its styles
+index.html, style.css      the page and the game's own styles (it loads kit.css first)
+kit.css                    the shared page shell's styles (never edited here)
 src/engine/                the rules: pure functions on a plain-JSON game state (no DOM, no clock)
 src/bots/                  Easy, Medium and Hard bots (and fixed-policy players for the simulator)
-src/ui/                    the interface: setup page, game screen, stats, bug reporter, analytics
+src/game/                  the port (port.js: what the shared kit needs from this game) and the stats spec (stats.js)
+src/ui/                    the game's own content for the page: the table, hand, score pad, sentences, hints, How to play, art
+src/kit/                   the shared browser game kit: the page's entry (app.js), controller, bot driver and Worker, stats store, analytics, bug reporter, dialogs
 assets/                    runtime art, and manifest.json listing every image
 rules/                     the printed rule book (PDF)
-tests/                     Node suites, Playwright suites, the simulator and tests/qa (QA run and sweep)
+kit-lock.json              the fingerprints of the shared kit files
+tests/                     the game's Node suites, its Playwright files (ui-game-browser, stats-game-browser, qa/qa-game), the simulator and game-support.mjs
+tests/kit/                 the shared kit's suites (never edited here)
 ```
+
+The files under `src/kit/`, `tests/kit/` and `kit.css` are shared by several games and are never edited in this repository: `tests/kit/kit-intact.mjs` fails if one differs from `kit-lock.json`. The page's entry is `src/kit/app.js`.
 
 The engine never touches the page, so the same code runs in the browser, in the Node tests and in the simulator.
 

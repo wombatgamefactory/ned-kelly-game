@@ -1,7 +1,7 @@
 // components.js - HTML string builders for the game screen: seats, the centre (phase banner, the Ned deck,
 // the Ned card in play and the standing pile, the Inn deck, the trick), the hand with its line guide, the
-// score pad and the log, and the overlays (pass-and-play cover, the reckoning at the end of a hand, the end
-// of the game). Pure string functions of a view-model `vm` built in main.js; no DOM access, no game logic.
+// score pad and the log, and the bodies of the two frames the kit draws (the reckoning at the end of a hand and the
+// end of the game). Pure string functions of a view-model `vm` built by src/kit/viewmodel.js; no DOM access, no game logic.
 //
 // vm = { board, names, types, humanSeats, me, shown, hand, reasons, hints, myTurn, view,
 //        ui, log, state (read-only: handLog, result, params), frame (the playback frame or null) }
@@ -21,7 +21,7 @@
 
 import { SUIT_NAMES, cardSuit, cardName, cardValue, money, nedName, rewardFor, nedLine, nedDeckOf, nightCards, dawnCards, commissionOf } from '../engine/index.js';
 import { esc, img, cardImg, cardBackImg, badgeImg, avatarId, nedImg, nedBackImg, innBackImg } from './assets.js';
-import { turnPrompt, waitingText, bannerText, tiebreakText, pounds, innCaption } from './text.js';
+import { turnPrompt, waitingText, bannerText, pounds, innCaption } from './text.js';
 
 export { esc };
 
@@ -43,7 +43,7 @@ function badge(vm, s) {
   return `<span class="badge badge--${t === 'human' ? 'human' : 'bot'}">${esc(typeLabel(t))}</span>`;
 }
 
-function avatar(s, cls = 'seat__avatar') {
+export function avatar(s, cls = 'seat__avatar') {
   return img(avatarId(s), { cls, alt: '', label: '', w: 96, h: 96, fallback: `<span class="${esc(cls)} avatar-chip avatar-chip--${(s % 5) + 1}" aria-hidden="true">${s + 1}</span>` });
 }
 
@@ -396,31 +396,19 @@ export function sideHtml(vm) {
   </aside>`;
 }
 
-// ---------- overlays ----------
-
-/** Pass-and-play cover: nothing from the game is in the DOM while it is up. */
-export function coverHtml(vm, seat) {
-  const name = vm.names[seat];
-  return `<div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
-    <div class="cover__card">
-      ${avatar(seat, 'cover__avatar')}
-      <p class="cover__kicker">Pass the device</p>
-      <h2 id="cover-title">Pass to ${esc(name)}</h2>
-      <p class="cover__msg">It is your turn to play. Everyone else look away.</p>
-      <button type="button" class="btn btn--primary btn--big" data-action="reveal" data-seat="${seat}">I am ${esc(name)}: show my hand</button>
-    </div>
-  </div>`;
-}
+// ---------- the frames the kit draws (pass-and-play cover, reckoning, game end, end bar) ----------
+// The cover, the frames themselves and the end bar are src/kit/overlays.js; the game supplies these bodies.
 
 /**
  * The reckoning at a hand end (R6.7, R6.9 - R6.12): the Royal Commission first (the Inn cards each trooper holds, who is
  * censured and the cost, the Inn cards left in the middle, which count for nobody), then per player the Ned rewards, the
  * censure and the score as arithmetic, and the running total; the Ned cards still standing "score for nobody" (R6.2).
- * A Continue button when a human is at the table (R9.4); an all-bot table moves on by itself.
+ * The kit draws the frame, the kicker, the title and the Continue button (a human at the table presses it, R9.4;
+ * an all-bot table moves on by itself); this builds the body and the title.
  */
-export function handSummaryHtml(vm) {
+export function dealEndPanel(vm) {
   const r = vm.board.reckoning;
-  if (!r) return '';
+  if (!r) return null;
   const names = vm.names;
   const cost = vm.board.censureCost;
   const list = (seats) => (seats.length === 1 ? names[seats[0]] : `${seats.slice(0, -1).map((x) => names[x]).join(', ')} and ${names[seats[seats.length - 1]]}`);
@@ -441,54 +429,22 @@ export function handSummaryHtml(vm) {
     </li>`).join('');
   const title = `Hand ${r.handNo + 1} of ${vm.board.handsPerGame} is over`;
   const lost = r.unclaimed.length ? `<p class="end__note reck__lost" id="unclaimed">Ned still standing: ${esc(r.unclaimed.map(nedName).join(', '))} (${esc(money(r.unclaimedValue))}). It scores for nobody.</p>` : '';
-  const button = vm.canContinue
-    ? `<button type="button" class="btn btn--primary btn--big" data-action="decide" data-decision='{"type":"continue"}' id="continue">${r.last ? 'See the final result' : 'Deal the next hand'}</button>`
-    : '<p class="end__note">The next hand is dealt in a moment.</p>';
-  return `<div class="overlay" data-overlay="hand"><div class="end end--hand" role="dialog" aria-modal="true" aria-labelledby="hand-title">
-    <p class="end__kicker">The reckoning</p>
-    <h2 id="hand-title">${esc(title)}</h2>
-    ${commission}
+  const html = `${commission}
     <ol class="reck" aria-label="Scores this hand">${rows}</ol>
     ${lost}
-    <p class="end__note">Score = the rewards on your Ned cards, minus ${esc(money(cost))} if the Royal Commission censures you. It can go below zero.</p>
-    <div class="end__buttons">${button}</div>
-  </div></div>`;
+    <p class="end__note">Score = the rewards on your Ned cards, minus ${esc(money(cost))} if the Royal Commission censures you. It can go below zero.</p>`;
+  return { kicker: 'The reckoning', title, html, last: !!r.last };
 }
 
-export function gameEndHtml(vm) {
+/** What goes inside .rank__total on the game-end frame: the total and the censures over the game (the tiebreak). */
+export function rankTotalHtml(vm, r) {
+  return `<b>${esc(pounds(r.total))}</b> <small>${plural(r.censures, 'censure', 'censures')}</small>`;
+}
+
+/** The score pad on the game-end frame (a closed Score pad panel with the hand by hand table). */
+export function scorePadHtml(vm) {
   const result = vm.state.result;
   const names = vm.names;
-  const winners = result.winners;
-  const wName = winners.map((s) => names[s]);
-  let headline;
-  if (result.shared) headline = `Shared win: ${wName.slice(0, -1).join(', ')}${wName.length > 1 ? ' and ' : ''}${wName[wName.length - 1]}`;
-  else headline = `${wName[0]} ${youName(wName[0]) ? 'win' : 'wins'}!`;
-  const rows = result.ranking.map((r) => {
-    const win = winners.includes(r.seat);
-    const eq = result.ranking.filter((x) => x.rank === r.rank).length > 1 ? '=' : '';
-    return `<li class="rank${win ? ' is-winner' : ''}"><span class="rank__pos">${eq}${r.rank}</span>${avatar(r.seat, 'rank__avatar')}<span class="rank__who"><b>${esc(names[r.seat])}</b>${badge(vm, r.seat)}${win ? `<i class="crown">${result.shared ? 'Shared win' : 'Winner'}</i>` : ''}</span><span class="rank__total"><b>${esc(pounds(r.total))}</b> <small>${plural(r.censures, 'censure', 'censures')}</small></span></li>`;
-  }).join('');
-  const tb = tiebreakText(result, names);
-  const code = vm.state.rulesCode;
   const padRows = vm.state.handLog.map((h, i) => `<tr><th scope="row">Hand ${i + 1}</th>${h.scores.map((x, s2) => `<td${h.seats[s2].censured ? ' class="is-censured"' : ''}>${esc(pounds(x))}${h.seats[s2].censured ? ` <small class="cens">${esc(pounds(-h.seats[s2].censure))}</small>` : ''}</td>`).join('')}</tr>`).join('');
-  return `<div class="overlay" data-overlay="end"><div class="end end--game" role="dialog" aria-modal="true" aria-labelledby="end-title">
-    <p class="end__kicker">Game over</p>
-    <h2 id="end-title">${esc(headline)}</h2>
-    ${tb ? `<p class="end__tiebreak" id="tiebreak">${esc(tb)}</p>` : ''}
-    <ol class="ranking" aria-label="Final ranking">${rows}</ol>
-    <details class="panel"><summary>Score pad</summary><table class="pad pad--end"><thead><tr><th></th>${names.map((n) => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${padRows}</tbody><tfoot><tr><th>Total</th>${result.totals.map((t) => `<td>${esc(pounds(t))}</td>`).join('')}</tr><tr class="pad__cens"><th>Censures</th>${result.censures.map((c) => `<td>${c}</td>`).join('')}</tr></tfoot></table></details>
-    <p class="end__rules">${code === 'std' ? 'Standard rules.' : `Non-standard rules were on: ${esc(code)}.`}</p>
-    <div class="end__buttons" id="end-buttons">
-      <button type="button" class="btn btn--primary btn--big" data-action="again">Play again</button>
-      <button type="button" class="btn" data-action="new">Change setup</button>
-      <button type="button" class="btn btn--quiet" data-action="review">Look at the table</button>
-      <button type="button" class="btn btn--quiet" data-action="open-stats">Stats</button>
-    </div>
-  </div></div>`;
-}
-
-export function endBarHtml(vm) {
-  const result = vm.state.result;
-  const w = result.winners.map((s) => vm.names[s]).join(' and ');
-  return `<div class="endbar" role="status"><span><b>Game over.</b> ${esc(result.shared ? `Shared win: ${w}.` : `${w} ${youName(w) ? 'win' : 'wins'}.`)}</span><button type="button" class="btn btn--primary" data-action="again">Play again</button><button type="button" class="btn" data-action="show-end">Show result</button><button type="button" class="btn btn--quiet" data-action="open-stats">Stats</button></div>`;
+  return `<details class="panel"><summary>Score pad</summary><table class="pad pad--end"><thead><tr><th></th>${names.map((n) => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>${padRows}</tbody><tfoot><tr><th>Total</th>${result.totals.map((t) => `<td>${esc(pounds(t))}</td>`).join('')}</tr><tr class="pad__cens"><th>Censures</th>${result.censures.map((c) => `<td>${c}</td>`).join('')}</tr></tfoot></table></details>`;
 }
