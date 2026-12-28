@@ -174,6 +174,27 @@ const { newPage, shot, tryClick, overflow, setup, humanStep, playHuman, newStats
   await page.close();
 }
 
+// ---------- the reckoning on a phone: the "Censured" tag stays on one line, long names included ----------
+{
+  const page = await newPage(390, 844, { hasTouch: true, isMobile: true });
+  await setup(page, { players: 5, names: ['Bartholomew'], q: 'seed=9' });
+  const cens = { seen: 0, wrapped: 0, out: 0 };
+  await playHuman(page, 170000, {
+    onSummary: async (p) => {
+      const r = await p.$$eval('.end--hand .tag--cens', (els) => els.map((e) => {
+        const range = document.createRange(); range.selectNodeContents(e);
+        const tops = new Set([...range.getClientRects()].map((x) => Math.round(x.top)));
+        const a = e.getBoundingClientRect(); const b = e.closest('.reck__row').getBoundingClientRect();
+        return { lines: tops.size, inside: a.left >= b.left && a.right <= b.right };
+      }));
+      if (r.length && !cens.seen) await shot(p, 'reckoning-5p-390');
+      cens.seen += r.length; cens.wrapped += r.filter((x) => x.lines !== 1).length; cens.out += r.filter((x) => !x.inside).length;
+    },
+  });
+  check('reckoning 390px 5p: every "Censured" tag is on one line and inside its row', cens.seen >= 3 && !cens.wrapped && !cens.out, JSON.stringify(cens));
+  await page.close();
+}
+
 // ---------- the table fits, with gutters ----------
 for (const [w, h] of [[1440, 900], [1024, 800], [390, 844]]) {
   for (const n of [2, 3, 4, 5]) {

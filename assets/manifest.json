@@ -1,6 +1,6 @@
 {
  "version": 1,
- "total_bytes": 3073942,
+ "total_bytes": 3075088,
  "assets": [
   {
    "id": "card-back",
@@ -17,120 +17,120 @@
    "file": "cards/card-fire-1.webp",
    "width": 300,
    "height": 428,
-   "bytes": 39908,
+   "bytes": 40168,
    "status": "real",
    "what": "Fire 1",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-10",
    "file": "cards/card-fire-10.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40990,
+   "bytes": 41532,
    "status": "real",
    "what": "Fire 10",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-11",
    "file": "cards/card-fire-11.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40338,
+   "bytes": 40880,
    "status": "real",
    "what": "Fire 11",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-12",
    "file": "cards/card-fire-12.webp",
    "width": 300,
    "height": 428,
-   "bytes": 41338,
+   "bytes": 41562,
    "status": "real",
    "what": "Fire 12",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-2",
    "file": "cards/card-fire-2.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40600,
+   "bytes": 40914,
    "status": "real",
    "what": "Fire 2",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-3",
    "file": "cards/card-fire-3.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40686,
+   "bytes": 41018,
    "status": "real",
    "what": "Fire 3",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-4",
    "file": "cards/card-fire-4.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40504,
+   "bytes": 40576,
    "status": "real",
    "what": "Fire 4",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-5",
    "file": "cards/card-fire-5.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40606,
+   "bytes": 41058,
    "status": "real",
    "what": "Fire 5",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-6",
    "file": "cards/card-fire-6.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40874,
+   "bytes": 41432,
    "status": "real",
    "what": "Fire 6",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-7",
    "file": "cards/card-fire-7.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40164,
+   "bytes": 40624,
    "status": "real",
    "what": "Fire 7",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-8",
    "file": "cards/card-fire-8.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40666,
+   "bytes": 41132,
    "status": "real",
    "what": "Fire 8",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-fire-9",
    "file": "cards/card-fire-9.webp",
    "width": 300,
    "height": 428,
-   "bytes": 40878,
+   "bytes": 41386,
    "status": "real",
    "what": "Fire 9",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "card-gun-1",
@@ -627,20 +627,20 @@
    "file": "cards/ned-back-dawn.webp",
    "width": 300,
    "height": 428,
-   "bytes": 44590,
+   "bytes": 42688,
    "status": "real",
-   "what": "Ned deck back, Dawn (Ned close, sparks)",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "what": "Ned deck back, Dawn (Ned close, sparks, DAWN 7-12 banner)",
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "ned-back-night",
    "file": "cards/ned-back-night.webp",
    "width": 300,
    "height": 428,
-   "bytes": 39906,
+   "bytes": 38224,
    "status": "real",
-   "what": "Ned deck back, Night (moonlit clearing)",
-   "source": "TTS/Ned-Kelly-Cards-TTS.png"
+   "what": "Ned deck back, Night (moonlit clearing, NIGHT 2-7 banner)",
+   "source": "TTS/Ned-Kelly-Cards-TTS-2.png"
   },
   {
    "id": "avatar-1",

@@ -47,7 +47,7 @@ async function newPage() {
   await page.click('.end [data-action=open-stats]');
   await page.waitForSelector('.dialog .st');
   const codes = await page.$$eval('.st__table tbody th', (ths) => ths.map((t) => t.textContent.trim()));
-  check('stats: the standard rules are listed in the by-rules table (the only rules this game has)', codes.includes('Standard rules'), codes.join(' | '));
+  check('stats: no by-rules table and no talk of variants, as this game has only the standard rules (kit 2.3.0)', codes.length > 5 && !codes.includes('Standard rules') && !/variants|By rules/i.test(await page.textContent('.dialog .st')), codes.join(' | '));
   const [csvDl] = await Promise.all([page.waitForEvent('download'), page.click('[data-action=export-csv]')]);
   const csv = fs.readFileSync(await csvDl.path(), 'utf8').trim().split('\n');
   const head = csv[0].split(',');

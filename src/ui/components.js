@@ -19,7 +19,7 @@
 //   * the line guide in the hand exists only once the line is known, never for the blind lead (R10.10).
 // Theme wording (R1.10): "hits Ned", "takes every Inn card", "censured by the Royal Commission"; nobody is named, no casualties.
 
-import { SUIT_NAMES, cardSuit, cardName, cardValue, money, nedName, rewardFor, nedLine, nedDeckOf, nightCards, dawnCards, commissionOf } from '../engine/index.js';
+import { CONSTANTS, SUIT_NAMES, cardSuit, cardName, cardValue, money, nedName, rewardFor, nedLine, nedDeckOf, nightCards, dawnCards, commissionOf } from '../engine/index.js';
 import { esc, img, cardImg, cardBackImg, badgeImg, avatarId, nedImg, nedBackImg, innBackImg } from './assets.js';
 import { turnPrompt, waitingText, bannerText, pounds, innCaption } from './text.js';
 
@@ -163,11 +163,21 @@ export function statusHtml(vm) {
 
 // ---------- the Ned deck, the Ned card in play, the Inn deck ----------
 
-/** The 12 Ned lines as little tiles: turned ones dim, the rest still to come. Removed Dawn cards are never told apart (R10.3). */
+/**
+ * The 12 Ned lines as little tiles: turned ones dim, the rest not turned yet. Removed Dawn cards are never told apart
+ * (R10.3), so once the Ned deck is empty the tiles go: the ones not turned would be exactly the cards set aside.
+ */
 function linesHtml(vm) {
   const b = vm.board;
+  if (b.nightLeft + b.dawnLeft === 0) {
+    const aside = CONSTANTS.DAWN_REMOVED_BY_COUNT[b.n];
+    return `<div class="lines" id="lines">
+    <p class="lines__head"><b>No lines left to come</b></p>
+    <p class="lines__done">The Ned deck is empty.${aside ? ` ${plural(aside, 'Dawn card was', 'Dawn cards were')} set aside unseen this hand.` : ''}</p>
+  </div>`;
+  }
   const turned = new Set([...b.pile, ...b.claimed.flat()]);
-  const row = (ids, deck) => ids.map((id) => `<li class="ltile ltile--${deck}${turned.has(id) ? ' is-turned' : ''}" title="${esc(nedName(id))}${turned.has(id) ? ' (turned)' : ' (still to come)'}"><span class="sr-only">${esc(nedName(id))}${turned.has(id) ? ' turned' : ' still to come'}</span><b aria-hidden="true">${nedLine(id)}</b></li>`).join('');
+  const row = (ids, deck) => ids.map((id) => `<li class="ltile ltile--${deck}${turned.has(id) ? ' is-turned' : ''}" title="${esc(nedName(id))}${turned.has(id) ? ' (turned)' : ' (not turned yet)'}"><span class="sr-only">${esc(nedName(id))}${turned.has(id) ? ' turned' : ' not turned yet'}</span><b aria-hidden="true">${nedLine(id)}</b></li>`).join('');
   const dawnTotal = dawnCards().length;
   return `<div class="lines" id="lines">
     <p class="lines__head"><b>Lines still to come</b> <small id="dawnleft">${b.dawnLeft} of ${dawnTotal} Dawn in the deck</small></p>

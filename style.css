@@ -358,6 +358,7 @@ body[data-busy='1'] .area-centre { cursor: pointer; }
 .lines__head { margin: 0 0 4px; font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
 .lines__head small { color: var(--ink-soft); font-weight: 700; font-size: 0.78rem; }
 .lines__rows { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.lines__done { margin: 0; min-height: 26px; font-size: 0.85rem; color: var(--ink-soft); }
 .lrow { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; align-items: center; }
 .lrow > .gl { width: 17px; height: 17px; margin-right: 2px; }
 .lrow--night > .gl { color: var(--night); } .lrow--dawn > .gl { color: #c47a12; }
@@ -429,13 +430,13 @@ body[data-busy='1'] .area-centre { cursor: pointer; }
 /* the reckoning */
 .reck { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
 .reck__row { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 8px 10px; }
-.reck__who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.reck__who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
 .reck__who .pad__avatar { margin: 0; width: 32px; height: 32px; }
 .reck__total { grid-column: 2; grid-row: 1; text-align: right; font-size: 0.85rem; color: var(--ink-soft); align-self: center; }
 .reck__total b { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); }
 .reck__inn { display: inline-flex; align-items: center; gap: 4px; }
 .reck__inn small { color: var(--ink-soft); }
-.tag--cens { background: var(--accent); color: #fff; font-style: normal; }
+.tag--cens { background: var(--accent); color: #fff; font-style: normal; white-space: nowrap; } /* never breaks after the minus sign; on a phone it drops below the name instead */
 .reck__row.is-censured { border-color: var(--accent); background: #fbeede; }
 .commission { background: #f6e6cf; border: 2px solid var(--accent); border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
 .commission--clear { border-color: var(--line); background: var(--card); }

@@ -236,6 +236,32 @@ function diffKeys(a, b) {
     check('table: at the start the middle is empty, no seat holds an Inn card, and the Ned deck says 5 of 6 Dawn (4 players)', /Empty/.test(h0) && /0 Inn cards in the middle/.test(h0) && !/is-eye/.test(h0) && /5 of 6 Dawn in the deck/.test(h0) && /6 Night, 5 Dawn left/.test(h0));
   }
   {
+    // the lines panel: tiles while the Ned deck holds a card; once it is empty no tile is left, as the ones not turned
+    // would be exactly the Dawn cards set aside (R10.3). Every frame of a whole hand at every count: the last trick
+    // plays itself, so an empty deck is only ever seen in the frames, never in a resting state.
+    const seen = { tiles: 0, done: 0 }; let linesBad = '';
+    for (const players of [2, 3, 4, 5]) {
+      const st = startGame({ seed: 40 + players, players }).state; const rng = makeRng(`lines${players}`);
+      const aside = { 2: '', 3: '', 4: '1 Dawn card was set aside unseen', 5: '3 Dawn cards were set aside unseen' }[players];
+      const nm = st.hands.map((_, i) => `P${i + 1}`);
+      let board = boardFromState(st, []); let done = 0;
+      while (st.phase === 'lead' || st.phase === 'follow') {
+        const fr = buildFrames(board, applyAction(st, rngPick(rng, getValidActions(st))), { names: nm, describe: describeEvent, trickText: trickSentence, humans: 1 });
+        if (fr.length) board = fr[fr.length - 1].board;
+        for (const f of fr) {
+          const page = tableHtml({ ...vmFor(f.board, st), names: nm, types: nm.map(() => 'easy') });
+          const h = (page.match(/<div class="lines" id="lines">[\s\S]*?<details/) || [''])[0];
+          const tiles = (page.match(/class="ltile /g) || []).length;
+          if (f.board.nightLeft + f.board.dawnLeft > 0) { seen.tiles++; if (tiles !== 12 || !/Lines still to come/.test(h)) linesBad = linesBad || `${players}p tiles ${tiles}`; }
+          else { done++; if (tiles !== 0 || !/No lines left to come/.test(h) || !h.includes(aside) || (!aside && /set aside/.test(h)) || /still to come|not turned yet/.test(h)) linesBad = linesBad || `${players}p done: ${h.slice(0, 200)}`; }
+        }
+      }
+      if (!done) linesBad = linesBad || `${players}p: no frame with an empty deck`;
+      seen.done += done;
+    }
+    check('table R10.3: 12 line tiles while the Ned deck holds a card, none once it is empty (the set-aside Dawn cards are never named)', !linesBad && seen.tiles > 100 && seen.done >= 4, `${linesBad} ${JSON.stringify(seen)}`);
+  }
+  {
     // a pile of two in the middle, then a ricochet takes all three; Dan then holds the most
     const g3 = position({ hands: [['train-9'], ['train-5'], ['gun-6'], ['train-7']], leader: 0, ned: ['ned-6'], innPile: 2, innHeld: [1, 0, 0, 0] });
     const b3 = boardFromState(g3, []);
