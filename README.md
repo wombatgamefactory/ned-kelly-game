@@ -99,4 +99,4 @@ info@wombatgamefactory.com
 
 ## Copyright
 
-© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE).
+© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE.md).
