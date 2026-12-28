@@ -36,7 +36,7 @@ const { newPage, shot, tryClick, overflow, setup, humanStep, playHuman, newStats
   check('landing: How to play has the six trick steps and the first-trick example', (await page.locator('#how .how__steps > li').count()) === 6 && (await page.locator('#how .how__example .tplay').count()) === 15);
   const text = await page.textContent('body');
   check("landing: no other game's words on the page, no Hostage or Inn flip", !/sheep|swagman|island|serpent|summit|climb|chase|brumby|daruma|trump|sinbad|snowy|matilda|\bkill|hostage|\bmiss(es)?\b/i.test(text));
-  check('landing: the rule book link is v4 and answers 200', (await page.getAttribute('a[data-action=rulebook]', 'href')) === 'rules/ned-kelly-rule-book-v4.pdf' && (await page.request.get(`${BASE}rules/ned-kelly-rule-book-v4.pdf`)).status() === 200);
+  check('landing: the rule book link is v5 and answers 200', (await page.getAttribute('a[data-action=rulebook]', 'href')) === 'rules/ned-kelly-rule-book-v5.pdf' && (await page.request.get(`${BASE}rules/ned-kelly-rule-book-v5.pdf`)).status() === 200);
   check('landing: the rule book link is in the nav, exactly once', (await page.locator('.topnav a[data-action=rulebook]').count()) === 1);
   await page.click('[data-action=open-rules]');
   check('landing: the How to play dialog says the first shot is blind', (await page.locator('.dialog').count()) === 1 && /first shot is blind/.test(await page.textContent('.dialog')));

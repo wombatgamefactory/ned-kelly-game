@@ -17,9 +17,9 @@ export const GAME_TAGLINE = fill('Aim just under the iron.', 'A plain must-follo
 /** Where the finished game is published (trailing slash). */
 export const PUBLISH_URL = fill('https://www.wombatgamefactory.com/ned-kelly-game/', 'https://www.wombatgamefactory.com/demo-tricks-game/');
 /** The rule book the landing page and the How to play dialog link to (a file under rules/). */
-export const RULEBOOK_URL = fill('rules/ned-kelly-rule-book-v4.pdf', 'rules/placeholder.md');
+export const RULEBOOK_URL = fill('rules/ned-kelly-rule-book-v5.pdf', 'rules/placeholder.md');
 /** Footer line under the setup form. */
-export const FOOTER_VERSION = 'Prototype';
+export const FOOTER_VERSION = '© 2026 Dean Morris. All rights reserved. · Prototype';
 
 /** The public contact address for bug reports (never a personal address). */
 export const CONTACT_EMAIL = 'info@wombatgamefactory.com';

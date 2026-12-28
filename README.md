@@ -17,7 +17,7 @@ A trick-taking card game for 2 to 5 players, played in the browser. Glenrowan, V
 - **The Royal Commission.** At the end of each hand the trooper holding the most Inn cards is censured: minus £500. Ties for the most are all censured. Inn cards still in the middle count for nobody.
 - A hand scores the rewards on your Ned cards, less £500 if you were censured, and can go below zero. A game is one hand per player (three hands with two players). The biggest total wins; a tie goes to the fewest censures, then the win is shared.
 
-The printed rule book is in [`rules/`](rules/ned-kelly-rule-book-v4.pdf), and the page has a short how-to-play with a worked example.
+The printed rule book is in [`rules/`](rules/ned-kelly-rule-book-v5.pdf), and the page has a short how-to-play with a worked example.
 
 ## What is in the game
 
@@ -96,3 +96,7 @@ Game design: Dean Morris · Wombat Game Factory.
 ## Contact
 
 info@wombatgamefactory.com
+
+## Copyright
+
+© 2026 Dean Morris. All rights reserved. See [LICENSE](LICENSE).

@@ -3,7 +3,7 @@
 // play dialog) and the gallery of card faces. Pure string builders; the port (src/game/port.js) hands them to the kit.
 // Ned Kelly has no Playtest switches (R14.1), so the Playtest rules panel is not drawn.
 // Theme wording (R1.10): "hits Ned", "takes every Inn card", "censured by the Royal Commission"; no casualties, nobody named.
-// The words follow rule book v4.
+// The words follow rule book v5.
 
 import { SUITS, SUIT_NAMES, cardName } from '../engine/index.js';
 import { GAME_NAME, RULEBOOK_URL, AT_A_GLANCE } from '../game-config.js';
@@ -66,7 +66,7 @@ function exampleHtml() {
     </figure>`;
 }
 
-/** The rules in plain steps, as a new player needs them (R1 - R7; the six steps are rule book v4's). */
+/** The rules in plain steps, as a new player needs them (R1 - R7; the six steps are rule book v5's). */
 export function howToPlayHtml() {
   const suits = SUITS.map((k) => `<li>${badgeImg(k, 'how__badge')}<span>${esc(SUIT_NAMES[k])}</span></li>`).join('');
   return `<div class="how">
